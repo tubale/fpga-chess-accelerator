@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tests", nargs="*", help="Testbench stems (default: all)")
     args = parser.parse_args()
-    verilator = shutil.which("verilator")
+    verilator = shutil.which("verilator") or shutil.which("verilator-cli")
     if not verilator:
         parser.error("Verilator 5 is required (with a C++ compiler and make)")
     benches = sorted((ROOT / "tb").glob("*.sv"))

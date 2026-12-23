@@ -17,7 +17,7 @@ module tb_position_update;
     always #5 clk = ~clk;
 
     // DUT
-    position_update dut (
+    t11_position_update dut (
         .clk(clk),
         .rst_n(rst_n),
         .move_valid(move_valid),

@@ -23,7 +23,7 @@ module move_selection_tb;
     always #5 clk = ~clk;
 
     // Device Under Test
-    move_selection_engine dut (
+    t11_move_selection_engine dut (
         .clk(clk),
         .rst_n(rst_n),
         .start(start),
