@@ -1,14 +1,16 @@
 # FPGA-to-ASIC Chess Accelerator
 
-**Purdue University | STARS Design Track 2026 | NEBULA VI, Team 11**
-
 ## Project Overview
 
 A hardware-based chess accelerator implemented in SystemVerilog that generates, evaluates, and selects chess moves directly in digital logic.
 
-The design was prototyped on a Lattice iCE40HX8K FPGA and hardened as a custom ASIC macro for Purdue University's NEBULA VI chip.
-
 The accelerator accepts an opponent's move, updates its internal chessboard, generates candidate moves, verifies their legality, and selects the highest-scoring response using a hardware-based evaluation engine.
+
+The design was prototyped on a Lattice iCE40HX8K FPGA, hardened as a custom ASIC macro, and submitted for tape-out as part of Purdue University's NEBULA VI chip through the 2026 STARS Design Track.
+
+**Physical Chip Photograph — Coming Soon**
+
+<!-- ![NEBULA VI Physical Chip](docs/images/physical-chip.png) -->
 
 The project encompasses the complete digital hardware development process, including:
 
@@ -19,6 +21,7 @@ The project encompasses the complete digital hardware development process, inclu
 - ASIC synthesis and physical design
 - DRC, LVS, and antenna verification
 - GDSII layout generation
+- ASIC tape-out
 
 [FPGA Demonstration Video](https://www.youtube.com/watch?v=tGzro9UOY5c)
 
@@ -26,7 +29,7 @@ The project encompasses the complete digital hardware development process, inclu
 
 The accelerator was prototyped on the Lattice iCE40HX8K FPGA using pushbuttons for move entry and seven-segment displays to communicate the engine's response.
 
-The FPGA implementation allows users to play against the hardware chess engine in real time.
+The FPGA implementation allows users to play against the hardware chess engine.
 
 [FPGA Implementation](fpga/)
 
@@ -34,35 +37,21 @@ The FPGA implementation allows users to play against the hardware chess engine i
 
 ![Top-Level Architecture](docs/diagrams/00_top_level_L1_Top_Level.png)
 
-The accelerator consists of five primary subsystems:
+The accelerator consists of five primary subsystems that work together to maintain the chessboard state, generate legal moves, and select the engine's response.
 
-| Module              | Function                                                           |
-| ------------------- | ------------------------------------------------------------------ |
-| Engine Controller   | Coordinates engine operation and manages the search process        |
-| Position Update     | Maintains the chessboard state and tracks player turns             |
-| Move Generation     | Generates candidate moves based on piece movement rules            |
-| King Legality Check | Rejects moves that leave the king in check                         |
-| Move Selection      | Evaluates candidate moves and selects the highest-scoring response |
+| Module              | Function                                                           | RTL Source                                   |
+| ------------------- | ------------------------------------------------------------------ | -------------------------------------------- |
+| Engine Controller   | Coordinates engine operation and manages the search process        | [View RTL](rtl/t11_engine_controller.sv)     |
+| Position Update     | Maintains the chessboard state and tracks player turns             | [View RTL](rtl/t11_position_update.sv)       |
+| Move Generation     | Generates candidate moves based on piece movement rules            | [View RTL](rtl/t11_movegen_engine.sv)        |
+| King Legality Check | Rejects moves that leave the king in check                         | [View RTL](rtl/t11_king_legality_check.sv)   |
+| Move Selection      | Evaluates candidate moves and selects the highest-scoring response | [View RTL](rtl/t11_move_selection_engine.sv) |
 
-### Position Update
+### Detailed Architecture Diagrams
 
-![Position Update](docs/diagrams/02_position_update_L2_Position_Update.png)
-
-Maintains a 256-bit representation of the chessboard, updates piece positions, handles captures, and tracks the active player.
-
-### Move Generation
-
-![Move Generation](docs/diagrams/03_movegen_engine_L2_Move_Gen_Engine.png)
-
-Generates candidate moves based on piece movement rules, board occupancy, and the current game state. Candidate moves are subsequently evaluated for king safety.
-
-### Move Selection
-
-![Move Selection](docs/diagrams/04_move_selection_engine_L2_Move_Selection_Engine.png)
-
-Evaluates legal candidate moves using a pipelined scoring architecture that incorporates capture values, positional bonuses, and pawn promotion.
-
-The highest-scoring move is retained by the best-move tracker and returned to the engine controller.
+- [Position Update Architecture](docs/diagrams/02_position_update_L2_Position_Update.png)
+- [Move Generation Architecture](docs/diagrams/03_movegen_engine_L2_Move_Gen_Engine.png)
+- [Move Selection Architecture](docs/diagrams/04_move_selection_engine_L2_Move_Selection_Engine.png)
 
 ### Data Representation
 
@@ -99,6 +88,8 @@ SystemVerilog testbenches were developed to verify individual hardware modules, 
 | Move Selection Engine           | PASS            |
 | Remaining standalone regression | Results pending |
 
+[View SystemVerilog Testbenches](tb/)
+
 ### Chip-Level RTL Simulation
 
 The accelerator was integrated into the NEBULA VI chip-level RTL simulation environment using the Caravel harness.
@@ -127,8 +118,8 @@ The physical implementation process included:
 - Standard-cell placement
 - Clock tree synthesis
 - Physical routing
-- Design rule verification
-- Layout versus schematic verification
+- Design rule verification (DRC)
+- Layout versus schematic verification (LVS)
 - Antenna verification
 - GDSII layout generation
 
@@ -137,6 +128,8 @@ The physical implementation process included:
 ![ASIC Physical Layout](results/asic/evidence/tapeout-constraints.webp)
 
 The accelerator was implemented within a fixed 500 × 500 µm macro footprint for integration into the larger NEBULA VI chip.
+
+The design underwent placement, routing, and physical verification to satisfy the project's layout requirements before GDSII delivery.
 
 ### ASIC Implementation Results
 
@@ -210,11 +203,5 @@ fpga-chess-accelerator/
 ├── LICENSE
 └── README.md
 ```
-
-## Team
-
-Developed as part of Purdue University's 2026 STARS Design Track, NEBULA VI, Team 11.
-
-- Tanay Ubale
 
 [Original Team Repository](https://github.com/STARS-Design-Track-2026/nebula-vi-team-11)
