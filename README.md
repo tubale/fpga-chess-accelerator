@@ -8,9 +8,9 @@ The accelerator accepts an opponent's move, updates its internal chessboard, gen
 
 The design was prototyped on a Lattice iCE40HX8K FPGA, hardened as a custom ASIC macro, and submitted for tape-out as part of Purdue University's NEBULA VI chip through the 2026 STARS Design Track.
 
-**Physical Chip Photograph — Coming Soon**
+![KLayout 2.5D visualization of the hardened chess accelerator](docs/images/asic-layout-klayout.webp)
 
-<!-- ![NEBULA VI Physical Chip](docs/images/physical-chip.png) -->
+*Hardened ASIC macro rendered in KLayout, showing the physical layout and interconnect layers. A photograph of the fabricated chip will be added when available.*
 
 The project encompasses the complete digital hardware development process, including:
 
