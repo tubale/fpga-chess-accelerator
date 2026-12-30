@@ -30,6 +30,7 @@ module engine_opening_tb;
         for (int cycles = 0; cycles < 100000; cycles++) begin
             if (no_legal_move) $fatal(1, "Unexpected no-legal-move");
             if (reply_valid) begin
+                $display("Reply after %0d cycles", cycles + 1);
                 if (best_move !== expected_reply)
                     $fatal(1, "Expected %h, got %h", expected_reply, best_move);
                 @(negedge clk);
