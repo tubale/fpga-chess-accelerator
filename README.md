@@ -67,6 +67,11 @@ The accelerator consists of five primary subsystems that work together to mainta
 
 The engine supports queen promotion and updating player-entered castling moves. Generated castling and en passant are currently unsupported.
 
+## Performance
+
+Replies in 176 and 212 clock cycles for the two tested openings in RTL
+simulation (4.4 µs and 5.3 µs at a 40 MHz clock).
+
 ## Verification
 
 ### Module-Level Verification
